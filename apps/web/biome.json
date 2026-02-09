@@ -1,18 +1,10 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.3.14/schema.json",
-  "extends": ["../../biome.json"],
-
-  "files": {
-    "ignoreUnknown": true,
-    "includes": ["**", "!node_modules", "!.next", "!dist", "!build"]
-  },
-
-  "formatter": {
-    "indentStyle": "space",
-    "indentWidth": 2
-  },
-
-  "linter": {
+   "root": false,
+    "extends": "//",
+    "formatter": {
+      "enabled": false
+    },
+    "linter": {
     "rules": {
       "complexity": {
         "noUselessFragments": "off"
