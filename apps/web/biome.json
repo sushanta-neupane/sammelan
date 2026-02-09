@@ -4,24 +4,13 @@
     "formatter": {
       "enabled": false
     },
-    "linter": {
-    "rules": {
-      "complexity": {
-        "noUselessFragments": "off"
+      "files": {
+            "ignoreUnknown": true
       },
-      "suspicious": {
-        "noUnknownAtRules": "off",
-        "noArrayIndexKey": "off"
-      },
-      "a11y": {
-        "useKeyWithClickEvents": "off",
-        "noStaticElementInteractions": "off",
-        "noSvgWithoutTitle": "off"
+
+      "javascript": {
+            "parser": {
+                  "unsafeParameterDecoratorsEnabled": true
+            }
       }
-    },
-    "domains": {
-      "next": "recommended",
-      "react": "recommended"
-    }
-  }
 }
