@@ -1,22 +1,19 @@
-import type { NextConfig } from 'next';
-import { env } from '@/env';
-
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   images: {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: env.API_URL.replace(/^https?:\/\//i, '').replace(
-          /\/api$/,
-          '',
-        ),
+        hostname: 'images.unsplash.com',
+        pathname: '**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'raw.githubusercontent.com',
+        pathname: '**',
       },
     ],
-  },
-  experimental: {
-    serverActions: {
-      bodySizeLimit: '7mb',
-    },
+    unoptimized: true,
   },
 };
 

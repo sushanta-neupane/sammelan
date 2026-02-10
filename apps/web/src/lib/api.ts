@@ -1,6 +1,6 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import END_POINTS from '@/constants/endpoints';
+import END_POINTS from '@/lib/constants/endpoints';
 import 'server-only';
 import { getCurrentPath } from './get-path';
 
