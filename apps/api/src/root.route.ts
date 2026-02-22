@@ -1,8 +1,11 @@
 import { Router } from "express";
-import { exporterRouter } from "./api/exporter/exporter.route";
+
 import { healthCheckRouter } from "./api/healthCheck/healthCheckRouter";
+import { authRouter } from './api/auth/auth.route';
 
 export const router: Router = Router();
 
 router.use("/health-check", healthCheckRouter);
-router.use("/exporter", exporterRouter);
+
+
+router.use("/auth", authRouter);

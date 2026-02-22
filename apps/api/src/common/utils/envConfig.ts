@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 import { z } from "zod";
 
-dotenv.config();
+dotenv.config({ path: ".env.local" });
 
 const envSchema = z.object({
 	NODE_ENV: z.enum(["development", "production", "test"]).default("production"),
@@ -16,9 +16,18 @@ const envSchema = z.object({
 
 	COMMON_RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive().default(1000),
 
-	AUTHORIZATION_KEY: z.string(),
+	DATABASE_URL: z.string().url(),
+	JWT_SECRET: z.string().min(1),
+	GOOGLE_CLIENT_ID: z.string().optional(),
+	GOOGLE_CLIENT_SECRET: z.string().optional(),
+	GOOGLE_CALLBACK_URL: z.string().optional(),
+	GOOGLE_REDIRECT_URI: z.string().optional(),
+	APPLE_CLIENT_ID: z.string().optional(),
+	APPLE_TEAM_ID: z.string().optional(),
+	APPLE_KEY_ID: z.string().optional(),
+	APPLE_PRIVATE_KEY: z.string().optional(),
+	APPLE_CALLBACK_URL: z.string().optional(),
 
-	CALENDAR_API_URL: z.string(),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);
