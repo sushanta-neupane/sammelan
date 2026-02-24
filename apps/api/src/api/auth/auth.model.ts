@@ -23,7 +23,7 @@ export const findUserBySocialId = async (
     .from(users)
     .where(
       and(
-        eq(users.social_id, id),
+        eq(users.socialId, id),
         eq(users.provider, provider)
       )
     )
@@ -34,14 +34,14 @@ export const findUserBySocialId = async (
 export const updateLastLogin = async (userId: number) => {
   return db
     .update(users)
-    .set({ last_login: new Date() })
+    .set({ lastLogin: new Date() })
     .where(eq(users.id, userId));
 };
 
 export const updateUser = async (userId: number, data: Partial<InsertUser>) => {
   return db
     .update(users)
-    .set({ ...data, updated_at: new Date() })
+    .set({ ...data, updatedAt: new Date() })
     .where(eq(users.id, userId))
     .returning();
 };
@@ -56,11 +56,11 @@ export const createOAuthUser = async (data: {
   return insertUser({
     email: data.email,
     name: data.name,
-    avatar_url: data.avatar_url,
-    is_verified: true,
+    avatarUrl: data.avatar_url,
+    isVerified: true,
     role: "user",
-    is_active: true,
-    social_id: data.providerId,
+    isActive: true,
+    socialId: data.providerId,
     provider: data.provider,
   });
 };

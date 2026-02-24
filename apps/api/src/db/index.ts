@@ -1,2 +1,2 @@
 export * from "./db";
-export * from "./schema/user.schema";
+export * from "./schema/eventsystem";

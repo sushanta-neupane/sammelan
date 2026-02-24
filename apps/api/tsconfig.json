@@ -16,6 +16,6 @@
 		"forceConsistentCasingInFileNames": true,
 		"types": ["vitest/globals" ]
 	},
-	"include": ["src/**/*" , "drizzle.config.ts"],
+	"include": ["src/**/*" , "drizzle.config.ts", "src/db/schema/eventsystem.ts"],
 	"exclude": ["node_modules"]
 }
