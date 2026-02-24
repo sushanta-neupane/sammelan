@@ -4,6 +4,7 @@ interface Testimonial {
   image: string;
   name: string;
   handle: string;
+  content: string;
 }
 
 export default function TestimonialCard({
@@ -12,22 +13,21 @@ export default function TestimonialCard({
   testimonial: Testimonial;
 }) {
   return (
-    <div className="p-4 rounded-lg mx-4 shadow hover:shadow-lg transition-all duration-200 w-72 shrink-0">
-      <div className="flex gap-2">
+    <div className="p-6 rounded-2xl mx-4 bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300 w-80 shrink-0">
+      <div className="flex gap-3">
         <Image
-          className="size-11 rounded-full"
+          className="size-12 rounded-full ring-2 ring-indigo-50"
           src={testimonial.image}
           alt={testimonial.name}
-          height={50}
-          width={50}
+          height={48}
+          width={48}
         />
-        <div className="flex flex-col">
+        <div className="flex flex-col justify-center">
           <div className="flex items-center gap-1">
-            <p>{testimonial.name}</p>
+            <p className="font-semibold text-slate-900">{testimonial.name}</p>
             <svg
-              className="mt-0.5"
-              width="12"
-              height="12"
+              width="14"
+              height="14"
               viewBox="0 0 12 12"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -43,8 +43,8 @@ export default function TestimonialCard({
           <span className="text-xs text-slate-500">{testimonial.handle}</span>
         </div>
       </div>
-      <p className="text-sm pt-4 text-gray-800">
-        Radiant made undercutting all of our competitors an absolute breeze.
+      <p className="text-[15px] pt-4 text-slate-600 leading-relaxed italic">
+        "{testimonial.content}"
       </p>
     </div>
   );
