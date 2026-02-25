@@ -43,6 +43,13 @@
       "when": 1771770835013,
       "tag": "0005_bizarre_oracle",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1772031782044,
+      "tag": "0006_productive_mordo",
+      "breakpoints": true
     }
   ]
 }
