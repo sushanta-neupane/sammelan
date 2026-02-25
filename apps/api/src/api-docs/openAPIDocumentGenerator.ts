@@ -2,11 +2,12 @@ import { OpenAPIRegistry, OpenApiGeneratorV3 } from "@asteasolutions/zod-to-open
 
 import { healthCheckRegistry } from "@/api/healthCheck/healthCheckRouter";
 import { authRegistry } from "@/api/auth/auth.route";
+import { eventRegistry } from "@/api/event/event.route";
 
 export type OpenAPIDocument = ReturnType<OpenApiGeneratorV3["generateDocument"]>;
 
 export function generateOpenAPIDocument(): OpenAPIDocument {
-	const registry = new OpenAPIRegistry([healthCheckRegistry, authRegistry]);
+	const registry = new OpenAPIRegistry([healthCheckRegistry, authRegistry, eventRegistry]);
 
 	// Register the bearer token security scheme on the merged registry so
 	// Swagger UI renders the global 🔒 Authorize button.

@@ -117,4 +117,4 @@ export const events = pgTable(
     index("events_organizer_idx").on(table.organizerId),
     index("events_status_idx").on(table.status),
   ]
-);
+);    
