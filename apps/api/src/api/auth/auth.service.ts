@@ -4,7 +4,7 @@ import { ServiceResponse } from "@/common/models/serviceResponse";
 import { StatusCodes } from "http-status-codes";
 import { oauthManager } from "./strategies/strategy.manager";
 import { generateToken } from '@/common/utils/jwt';
-import { OAuthProvider } from "@/common/constants/user";
+import { AUTH_PROVIDERS, OAuthProvider } from "@/common/constants/user";
 
 
 export const registerUserService =   async (data: { email: string; password: string; name?: string }) => {
@@ -29,12 +29,12 @@ export const loginUserService = async (email: string, password: string) => {
   try {
     const user = await findUserByEmail(email);
     if (!user) {
-      return ServiceResponse().failure("User not found", null, StatusCodes.NOT_FOUND);
+      return ServiceResponse().failure("Invalid Credentials", null, StatusCodes.NOT_FOUND);
     }
 
-    const isValid =  bcrypt.compare(password, user.password || "");
+    const isValid = await bcrypt.compare(password, user.password!);
     if (!isValid) {
-      return ServiceResponse().failure("Invalid password", null, StatusCodes.UNAUTHORIZED);
+      return ServiceResponse().failure("Invalid Credentials", null, StatusCodes.UNAUTHORIZED);
     }
 
     await updateLastLogin(user.id);
@@ -56,6 +56,9 @@ export const oauthCallbackService = async (
       const existingUser = await findUserBySocialId(provider,id);
   
       if (existingUser) {
+        if(existingUser.provider === AUTH_PROVIDERS[0]){
+          return ServiceResponse().failure("User already exists with different provider", null, StatusCodes.CONFLICT);
+        }
         await updateLastLogin(existingUser.id);
         const token = generateToken(existingUser);
         return ServiceResponse().success("OAuth login successful", { user: existingUser, token }, StatusCodes.OK);
