@@ -1,0 +1,20 @@
+{
+	"compilerOptions": {
+		"target": "ESNext",
+		"module": "nodenext",
+		"paths": {
+			"@/*": ["./src/*"]
+		},
+		"moduleResolution": "nodenext",
+		"rootDir": ".",
+		"outDir": "dist",
+		"importsNotUsedAsValues": "remove",
+		"strict": true,
+		"esModuleInterop": true,
+		"skipLibCheck": true,
+		"forceConsistentCasingInFileNames": true,
+		"types": ["node", "vitest/globals"]
+	},
+	"include": ["src/**/*", "drizzle.config.ts", "src/db/schema/eventsystem.ts"],
+	"exclude": ["node_modules"]
+}
