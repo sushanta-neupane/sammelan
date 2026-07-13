@@ -1,0 +1,596 @@
+# Sammelan
+
+Production-oriented event platform with a Next.js frontend and an Express/Drizzle/PostgreSQL backend. The system supports event publishing, registration flows, ticketing, wishlist management, collaborators, sub-events, OTP-based auth, OAuth login, file uploads, and eSewa/offline payment handling.
+
+## Project Overview
+
+This repository is split into two applications:
+
+- `api`: Express 5 REST API with Drizzle ORM, PostgreSQL, JWT auth, Swagger docs, Appwrite-backed file storage, email notifications, ticket QR generation, and payment orchestration.
+- `web`: Next.js App Router frontend with server actions, cookie-based session handling, protected dashboard routes, public event discovery, registration, and admin/organizer workflows.
+
+The frontend primarily communicates with the backend through:
+
+- Next.js server actions in `web/src/action/*`
+- small Next route handlers in `web/src/app/api/*` for paginated list fetching and auth callback/logout handling
+- shared typed endpoint constants in `web/src/lib/constants/endpoints.ts`
+
+## Features
+
+- Email/password authentication with OTP email verification
+- Google OAuth login flow and Apple OAuth strategy scaffolding
+- JWT access/refresh token flow with automatic refresh in the frontend
+- Public event discovery for published, featured, and upcoming events
+- Organizer dashboard for creating, editing, publishing, and managing events
+- Rich event metadata including online/offline mode, tags, SEO, geolocation, and platform details
+- Registration forms with custom questions and answers
+- Paid and free event support
+- eSewa payment initiation and verification
+- Offline "pay at event" settlement flow
+- Ticket generation with QR tokens and check-in support
+- Sub-events, add-ons, and sub-event pass scanning
+- Wishlist support
+- Collaborator roles and event-level permissions
+- Appwrite-based image/file uploads
+- Swagger/OpenAPI documentation at `/docs`
+- Seed script for rich demo event data
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | Next.js 16, React 19, TypeScript |
+| UI | Tailwind CSS, Radix UI, Lucide, Framer Motion, Tiptap |
+| Forms/Validation | React Hook Form, Zod |
+| Backend | Express 5, TypeScript |
+| Database | PostgreSQL + Drizzle ORM |
+| Auth | JWT, bcrypt, OTP email verification, Google OAuth |
+| Payments | eSewa, pay-at-event settlement |
+| Storage | Appwrite Storage |
+| Docs | Swagger UI + `@asteasolutions/zod-to-openapi` |
+| Logging/Security | Pino, Helmet, CORS, express-rate-limit |
+
+## System Architecture
+
+```text
+web (Next.js App Router)
+  ├─ Server Components load initial data
+  ├─ Server Actions call backend REST endpoints
+  ├─ Route handlers proxy paginated list requests
+  ├─ Cookies store token / refreshToken / user
+  └─ Client components manage local UI state and filters
+
+api (Express REST API)
+  ├─ Route -> Controller -> Service -> Model pattern
+  ├─ Zod request validation
+  ├─ Drizzle ORM for persistence
+  ├─ JWT + role/collaborator authorization
+  ├─ Appwrite for uploaded files
+  ├─ Nodemailer for OTP/reset/ticket email delivery
+  └─ Swagger/OpenAPI document generation
+```
+
+### Request Flow
+
+1. The browser requests a Next.js route.
+2. Server components or server actions call backend endpoints using `myFetch`.
+3. If a backend request returns `401`, the frontend attempts refresh using the stored refresh token.
+4. Express validates input with Zod, runs auth/authorization middleware, and passes work into services/models.
+5. Drizzle executes PostgreSQL queries and the API returns a standardized response shape.
+
+## Backend Architecture
+
+### Backend Layout
+
+```text
+api/
+├─ src/
+│  ├─ api/
+│  │  ├─ auth/
+│  │  ├─ collaborator/
+│  │  ├─ event/
+│  │  ├─ event-registration/
+│  │  ├─ healthCheck/
+│  │  ├─ payment/
+│  │  ├─ sub-event/
+│  │  ├─ ticket/
+│  │  └─ wishlist/
+│  ├─ api-docs/
+│  ├─ common/
+│  │  ├─ constants/
+│  │  ├─ middleware/
+│  │  ├─ models/
+│  │  ├─ storage/
+│  │  └─ utils/
+│  ├─ db/
+│  │  └─ schema/
+│  ├─ index.ts
+│  ├─ root.route.ts
+│  └─ server.ts
+├─ Dockerfile
+├─ drizzle.config.ts
+├─ vercel.json
+└─ package.json
+```
+
+### Architectural Pattern
+
+The API consistently follows:
+
+- `*.route.ts`: endpoint registration and OpenAPI registration
+- `*.controller.ts`: request/response handling
+- `*.service.ts`: business logic
+- `*.model.ts`: database access
+- `*.schema.ts`: Zod request/response types
+
+### Middleware and Cross-Cutting Concerns
+
+- `helmet` for security headers
+- `cors` with allowed origins from `CORS_ORIGIN`
+- `express-rate-limit` for global rate limiting
+- `requestLogger` using `pino-http`
+- `validateRequest` for Zod-based body/query/param validation
+- `authenticate` / `optionalAuthenticate`
+- `authorizeRoles` for admin checks
+- `authorizeCollaborator` for event-scoped permissions
+
+### API Docs
+
+- Swagger UI: `/docs`
+- Raw OpenAPI JSON: `/docs/swagger.json`
+
+The OpenAPI document is generated by merging the registries from each route module.
+
+## Frontend Architecture
+
+### Frontend Layout
+
+```text
+web/
+├─ src/
+│  ├─ action/
+│  ├─ app/
+│  │  ├─ (auth)/
+│  │  ├─ (dashboard)/
+│  │  ├─ (events)/
+│  │  ├─ (pages)/
+│  │  └─ api/
+│  ├─ components/
+│  │  ├─ admin/
+│  │  ├─ common/
+│  │  ├─ dashboard/
+│  │  ├─ events/
+│  │  └─ ui/
+│  ├─ env/
+│  ├─ hooks/
+│  ├─ lib/
+│  │  ├─ constants/
+│  │  ├─ reports/
+│  │  ├─ data/
+│  │  └─ types/
+│  ├─ proxy.ts
+│  └─ services/
+├─ next.config.ts
+├─ postcss.config.mjs
+└─ package.json
+```
+
+### Frontend Patterns
+
+- App Router route groups separate auth, public pages, events, and dashboard areas.
+- Server actions in `src/action/*` are the main API client layer.
+- `src/lib/api.ts` centralizes fetch behavior, auth cookie persistence, and token refresh retry logic.
+- `src/app/api/*` provides thin route handlers for list pagination and auth cookie actions.
+- Route protection is handled in `src/proxy.ts`.
+- State management is intentionally lightweight:
+  - server-fetched data for page bootstrapping
+  - local React state for filters, dropdowns, dialogs, loading, and optimistic UI
+  - no Redux/Zustand-style global client state store is currently used
+
+### Event Browse Flow
+
+The public `/events` page:
+
+- loads featured, published, and upcoming events on the server
+- renders `EventsBrowseView`
+- applies client-side search and filter state
+- fetches additional pages through `web/src/app/api/lists/events/route.ts`
+- renders cards through `LandingEventCard`
+
+## Database Structure
+
+The schema lives in `api/src/db/schema/eventsystem.ts`.
+
+### Core Tables
+
+| Table | Purpose |
+| --- | --- |
+| `users` | User accounts, roles, auth provider info, verification state, avatar, OTP fields |
+| `events` | Main event records with organizer, dates, pricing, status, registration windows, metadata |
+| `event_wishlists` | User wishlisted events |
+| `event_registrations` | Event registrations per user |
+| `event_registration_questions` | Custom registration questions for an event |
+| `event_registration_answers` | Per-registration answers |
+| `event_payments` | Payment records for eSewa and offline settlement |
+| `event_sub_events` | Add-ons, sessions, food, parking, and other sub-events |
+| `registration_sub_events` | Selected/confirmed sub-events per registration |
+| `sub_event_passes` | QR-capable passes for sub-events |
+| `sub_event_scan_logs` | Scan history for sub-event passes |
+| `event_tickets` | Main event ticket issuance and check-in metadata |
+| `registration_scan_logs` | Main ticket/event scan log |
+| `event_collaborators` | Event-level collaborators and permission sets |
+
+### Important Relationships
+
+- One `user` organizes many `events`
+- One `event` has many `questions`, `registrations`, `payments`, `sub-events`, `tickets`, and `collaborators`
+- One `registration` can have many `answers` and many assigned `sub-events`
+- One `registration` typically produces one main `ticket`
+- One assigned sub-event can produce one `sub_event_pass`
+
+### Event Metadata
+
+`events.meta` stores important dynamic event information, including:
+
+- `tags`
+- `seoTitle`
+- `seoDescription`
+- `eventType` (`online` or `offline`)
+- `platform`
+- `latitude` / `longitude`
+- `locationLabel`
+- `entryMode`
+
+## Authentication Flow
+
+### Email/Password Flow
+
+1. User registers through `/api/auth/register`
+2. Backend hashes password, generates OTP, stores OTP hash/expiry, and sends email
+3. User verifies via `/api/auth/verify-email`
+4. User logs in through `/api/auth/login`
+5. Backend returns `accessToken`, `refreshToken`, and user payload
+6. Frontend stores them in HTTP-only cookies: `token`, `refreshToken`, `user`
+7. Expired access tokens are refreshed through `/api/auth/refresh`
+
+### OAuth Flow
+
+1. Frontend gets provider links from `/api/auth/oauth/providers`
+2. Google redirects back to `web/src/app/api/auth/google/callback/route.ts`
+3. That route exchanges the auth code with `/api/auth/oauth/google/callback`
+4. Tokens are stored in HTTP-only cookies
+5. User is redirected to `/dashboard`
+
+### Authorization Layers
+
+- Role-based auth: admin routes use `authorizeRoles("admin")`
+- Event-scoped auth: collaborator middleware checks permission flags like:
+  - `canEditEvent`
+  - `canViewRegistrations`
+  - `canManageRegistrations`
+  - `canCheckIn`
+
+## API Structure
+
+Base API URL in local development: `http://localhost:8000/api`
+
+### Core Endpoint Groups
+
+| Area | Key Endpoints |
+| --- | --- |
+| Health | `GET /health-check` |
+| Auth | `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/verify-email`, `POST /auth/resend-otp`, `POST /auth/forgot-password`, `POST /auth/reset-password`, `PATCH /auth/change-password`, `GET /auth/profile`, `PATCH /auth/profile` |
+| OAuth | `GET /auth/oauth/providers`, `POST /auth/oauth/:provider/callback` |
+| Admin | `GET /auth/users`, `PATCH /auth/users/:id/active`, `GET /event/admin/all`, `PATCH /event/admin/:id/active` |
+| Public events | `GET /event/published`, `GET /event/featured`, `GET /event/upcoming`, `GET /event/:id` |
+| Organizer events | `POST /event`, `PATCH /event/:id`, `PATCH /event/:id/status`, `DELETE /event/:id`, `GET /event/my`, `GET /event/all` |
+| Registration | `POST /event/:eventId/register`, `GET /event/:eventId/registrations`, `GET /event/registrations/my-registrations`, `PATCH /event/registrations/:registrationId/cancel` |
+| Questions | `GET /event/:eventId/questions`, `POST /event/:eventId/questions`, `PATCH /event/:eventId/questions/:questionId`, `DELETE /event/:eventId/questions/:questionId` |
+| Tickets | `POST /ticket/check-in`, `GET /ticket/:id`, `GET /ticket/:id/qr-image`, `PATCH /ticket/:id` |
+| Payments | `GET /event/:eventId/payments`, `PATCH /payments/:paymentId/settle`, `GET /payments/esewa/:paymentId/success`, `GET /payments/esewa/:paymentId/failure` |
+| Wishlist | `GET /wishlist`, `POST /wishlist/:eventId`, `DELETE /wishlist/:eventId` |
+| Collaborators | `GET /collaborator/:eventId`, `POST /collaborator/:eventId`, `PUT /collaborator/:eventId/:userId`, `DELETE /collaborator/:eventId/:userId` |
+| Sub-events | `POST /event/:eventId/sub-events`, `GET /event/:eventId/sub-events`, `PATCH /sub-events/:subEventId`, `DELETE /sub-events/:subEventId`, `POST /registrations/:registrationId/sub-events`, `GET /registrations/:registrationId/sub-events`, `POST /sub-event-passes/scan` |
+
+### Response Shape
+
+The backend standardizes responses to:
+
+```json
+{
+  "success": true,
+  "message": "Human-readable message",
+  "data": {},
+  "statusCode": 200
+}
+```
+
+## Folder and Project Structure
+
+```text
+event_management_system/
+├─ api/
+│  ├─ src/
+│  │  ├─ api/
+│  │  ├─ api-docs/
+│  │  ├─ common/
+│  │  ├─ db/
+│  │  ├─ index.ts
+│  │  ├─ root.route.ts
+│  │  └─ server.ts
+│  ├─ Dockerfile
+│  ├─ drizzle/
+│  ├─ drizzle.config.ts
+│  ├─ package.json
+│  ├─ tsconfig.json
+│  └─ vercel.json
+├─ web/
+│  ├─ public/
+│  ├─ src/
+│  │  ├─ action/
+│  │  ├─ app/
+│  │  ├─ components/
+│  │  ├─ env/
+│  │  ├─ hooks/
+│  │  ├─ lib/
+│  │  ├─ proxy.ts
+│  │  └─ services/
+│  ├─ next.config.ts
+│  ├─ package.json
+│  ├─ postcss.config.mjs
+│  └─ tsconfig.json
+└─ README.md
+```
+
+## Environment Variables
+
+Documented below from the actual environment schemas and runtime usage. Do not commit real secrets.
+
+### Backend (`api/.env.local`)
+
+| Variable | Purpose |
+| --- | --- |
+| `NODE_ENV` | App environment |
+| `HOST` | Host used in startup logging |
+| `PORT` | API port |
+| `CORS_ORIGIN` | Allowed CORS origins, comma-separated |
+| `BASE_URL` | Backend public base URL |
+| `WEB_URL` | Frontend base URL used in redirects/emails |
+| `COMMON_RATE_LIMIT_WINDOW_MS` | Global rate-limit window |
+| `COMMON_RATE_LIMIT_MAX_REQUESTS` | Global rate-limit max requests |
+| `DATABASE_URL` | PostgreSQL connection string |
+| `JWT_SECRET` | Access/refresh/reset token signing secret |
+| `GOOGLE_CLIENT_ID` | Google OAuth client id |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret |
+| `GOOGLE_CALLBACK_URL` | Google callback URL exposed to Google |
+| `GOOGLE_REDIRECT_URI` | Redirect URI used in code exchange |
+| `APPLE_CLIENT_ID` | Apple OAuth client id |
+| `APPLE_TEAM_ID` | Apple team id |
+| `APPLE_KEY_ID` | Apple key id |
+| `APPLE_PRIVATE_KEY` | Apple private key |
+| `APPLE_CALLBACK_URL` | Apple callback URL |
+| `EMAIL_HOST` | SMTP host |
+| `EMAIL_PORT` | SMTP port |
+| `EMAIL_USER` | SMTP username |
+| `EMAIL_PASS` | SMTP password/app password |
+| `EMAIL_FROM` | Sender email |
+| `APPWRITE_ENDPOINT` | Appwrite endpoint |
+| `APPWRITE_KEY` | Appwrite API key |
+| `BUCKET_ID` | Appwrite storage bucket |
+| `PROJECT_ID` | Appwrite project id |
+| `ESEWA_PRODUCT_CODE` | eSewa product code |
+| `ESEWA_SECRET_KEY` | eSewa signature secret |
+| `ESEWA_FORM_URL` | eSewa payment form URL |
+| `ESEWA_STATUS_URL` | eSewa transaction status verification URL |
+
+### Frontend (`web/.env`)
+
+| Variable | Purpose |
+| --- | --- |
+| `API_URL` | Backend API base URL, for example `http://localhost:8000/api` |
+| `NEXT_PUBLIC_URL` | Frontend public base URL |
+
+## Installation
+
+This repository is not configured as a single root workspace, so install each app separately.
+
+### 1. Backend
+
+```bash
+cd api
+pnpm install
+```
+
+### 2. Frontend
+
+```bash
+cd web
+npm install
+```
+
+## Development Setup
+
+### 1. Configure environment files
+
+- Create/update `api/.env.local`
+- Create/update `web/.env`
+
+### 2. Push the database schema
+
+```bash
+cd api
+pnpm run db:push
+```
+
+### 3. Seed demo data if needed
+
+```bash
+cd api
+pnpm run db:seed
+```
+
+### 4. Run the backend
+
+```bash
+cd api
+pnpm run dev
+```
+
+Backend runs on `http://localhost:8000` by default.
+
+### 5. Run the frontend
+
+```bash
+cd web
+npm run dev
+```
+
+Frontend runs on `http://localhost:3000`.
+
+## Important Scripts
+
+### Backend Scripts
+
+| Script | Description |
+| --- | --- |
+| `pnpm run dev` | Start backend in watch mode with `tsx` |
+| `pnpm run build` | Compile TypeScript and bundle with `tsup` |
+| `pnpm run start` | Run compiled backend from `dist/index.js` |
+| `pnpm run check` | Run Biome checks |
+| `pnpm run test` | Run Vitest |
+| `pnpm run test:cov` | Run tests with coverage |
+| `pnpm run db:generate` | Generate Drizzle migration files |
+| `pnpm run db:push` | Push schema directly to DB |
+| `pnpm run db:migrate` | Run generated migrations |
+| `pnpm run db:seed` | Seed demo event data |
+| `pnpm run db:studio` | Open Drizzle Studio |
+| `pnpm run db:drop` | Drop database objects through Drizzle |
+
+### Frontend Scripts
+
+| Script | Description |
+| --- | --- |
+| `npm run dev` | Start Next.js dev server |
+| `npm run build` | Build production frontend |
+| `npm run start` | Start production frontend |
+| `npm run lint` | Run Biome checks |
+| `npm run format` | Format code with Biome |
+
+## Build and Deployment
+
+### Backend Production Build
+
+```bash
+cd api
+pnpm install --frozen-lockfile
+pnpm run build
+pnpm run start
+```
+
+### Frontend Production Build
+
+```bash
+cd web
+npm ci
+npm run build
+npm run start
+```
+
+### Notes
+
+- The backend compiles into `api/dist`
+- The frontend is a standard Next.js production server
+- The backend also includes a multi-stage `Dockerfile`
+- `api/vercel.json` exists, but the current source architecture is centered on a long-running Express server started from `src/index.ts`
+
+## Running with PM2 and Nginx
+
+There is no committed PM2 ecosystem file or Nginx config in the repository, but the current implementation supports a straightforward reverse-proxy deployment.
+
+### Example PM2 Commands
+
+```bash
+cd api
+pnpm run build
+pm2 start dist/index.js --name ems-api
+
+cd ../web
+npm run build
+pm2 start npm --name ems-web -- start
+```
+
+### Example Nginx Layout
+
+- `events.example.com` -> Next.js frontend on port `3000`
+- `api.events.example.com` -> Express API on port `8000`
+
+Recommended reverse-proxy concerns:
+
+- forward `X-Forwarded-*` headers
+- enable TLS
+- increase body size limits enough for image uploads
+- revisit `app.set("trust proxy", false)` in `api/src/server.ts` if deploying behind a reverse proxy
+
+## Security Practices
+
+Implemented in the codebase:
+
+- password hashing with `bcrypt`
+- JWT-based auth with refresh tokens
+- OTP-based email verification
+- role-based and collaborator-based authorization
+- request validation with Zod
+- Helmet security headers
+- global rate limiting
+- HTTP-only auth cookies in the frontend
+- file upload type and size restrictions through `multer`
+
+Recommended operational practices:
+
+- never commit live secrets
+- rotate SMTP, Appwrite, database, JWT, and payment credentials before production
+- narrow `CORS_ORIGIN` to trusted origins only
+- replace permissive Next image host settings with a tighter allowlist
+- enable `trust proxy` correctly when running behind Nginx or a load balancer
+
+## Scalability Notes
+
+The current implementation already supports several good scaling boundaries:
+
+- services and models are separated cleanly
+- event-level collaborator permissions reduce the need for admin-only operations
+- paginated event and wishlist endpoints are already in place
+- metadata is flexible through `events.meta`
+- payment, ticket, and sub-event concerns are separate domains
+- OpenAPI generation keeps API documentation maintainable as routes grow
+
+Areas likely to need attention at higher scale:
+
+- move some list filtering/sorting from the browser into backend query parameters
+- add background jobs for email delivery and payment reconciliation
+- tighten DB indexing for frequently filtered event/date/status/organizer queries
+- introduce caching for public event feeds
+- add structured observability beyond request logs
+
+## Future Improvements
+
+- unify the repository under one package manager/workspace
+- add Docker and docker-compose support
+- add CI pipelines for lint, tests, and type checks
+- generate typed API clients from OpenAPI
+- move public event search/filtering fully into backend query APIs
+- add Redis or queue-backed async processing for emails and scans
+- add stronger admin audit logs
+- add dedicated deployment configs for PM2/Nginx or containerized hosting
+
+## What to Read First
+
+If you are onboarding into the project, start here:
+
+1. `api/src/server.ts`
+2. `api/src/root.route.ts`
+3. `api/src/db/schema/eventsystem.ts`
+4. `web/src/lib/api.ts`
+5. `web/src/action/event.action.ts`
+6. `web/src/app/(events)/events/page.tsx`
+7. `web/src/components/events/EventsBrowseView.tsx`

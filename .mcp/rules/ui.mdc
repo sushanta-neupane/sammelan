@@ -1,0 +1,6 @@
+Use Figma as source of truth.
+Do not invent new UI patterns.
+Match spacing, typography, and layout exactly.
+Prefer existing components over creating new ones.
+Avoid generic dashboard styling.
+Keep the UI production-grade and consistent.

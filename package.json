@@ -1,0 +1,36 @@
+{
+  "name": "sammelan",
+  "private": true,
+  "packageManager": "pnpm@10.14.0",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "start": "turbo run start",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "dev:web": "turbo run dev --filter=@sammelan/web",
+    "dev:api": "turbo run dev --filter=@sammelan/api",
+    "db:generate": "pnpm --filter @sammelan/api db:generate",
+    "db:migrate": "pnpm --filter @sammelan/api db:migrate",
+    "db:push": "pnpm --filter @sammelan/api db:push",
+    "db:seed": "pnpm --filter @sammelan/api db:seed",
+    "db:studio": "pnpm --filter @sammelan/api db:studio",
+    "prepare": "husky",
+    "commit": "git-cz"
+  },
+  "lint-staged": {
+    "*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc}": [
+      "biome check --write --files-ignore-unknown=true"
+    ]
+  },
+  "devDependencies": {
+    "@commitlint/config-conventional": "^19.8.0",
+    "commitizen": "^4.3.1",
+    "commitlint": "^19.7.1",
+    "cz-conventional-changelog": "^3.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.4.3",
+    "turbo": "^2.5.6"
+  }
+}
