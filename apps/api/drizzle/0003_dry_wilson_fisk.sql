@@ -1,0 +1,1 @@
+ALTER TABLE "event_registrations" ALTER COLUMN "qr_code" SET DATA TYPE text;

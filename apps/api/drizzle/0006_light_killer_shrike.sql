@@ -1,0 +1,2 @@
+CREATE TYPE "public"."event_collaborator_status_enum" AS ENUM('verified', 'pending');--> statement-breakpoint
+ALTER TABLE "event_collaborators" ADD COLUMN "status" "event_collaborator_status_enum" DEFAULT 'pending' NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE "event_tickets" ALTER COLUMN "qr_token" SET DATA TYPE text;
