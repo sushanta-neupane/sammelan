@@ -1,0 +1,214 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+  }
+  .swatch-row { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .swatch {
+    flex: 1; min-width: 60px;
+    border-radius: 10px;
+    padding: 10px 8px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .swatch-hex { font-size: 10px; font-weight: 500; }
+  .swatch-name { font-size: 9px; opacity: 0.75; }
+  .swatch-tall { height: 80px; }
+  .swatch-sm { height: 56px; }
+  .usage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .usage-card {
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 14px;
+    background: var(--color-background-primary);
+  }
+  .usage-card-header {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+  }
+  .color-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .usage-card-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+  .usage-card-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+  .demo-section {
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 16px;
+    background: var(--color-background-secondary);
+    margin-bottom: 24px;
+  }
+  .demo-badge {
+    display: inline-block; padding: 3px 10px;
+    border-radius: 999px; font-size: 11px; font-weight: 500;
+    margin: 4px;
+  }
+  .demo-btn {
+    display: inline-block; padding: 7px 16px;
+    border-radius: 8px; font-size: 13px; font-weight: 500;
+    margin: 4px; cursor: default;
+  }
+  .demo-card-mini {
+    background: var(--color-background-primary);
+    border-radius: 10px;
+    padding: 12px;
+    border: 0.5px solid var(--color-border-tertiary);
+    margin-top: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .demo-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 500; flex-shrink: 0;
+  }
+  h2 { font-size: 16px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 16px; }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 20px 0; }
+</style>
+
+<div style="padding: 1rem 0;">
+
+  <p class="section-label">Primary — Coral Rose</p>
+  <div class="swatch-row">
+    <div class="swatch swatch-tall" style="background:#FFF0F1;">
+      <span class="swatch-hex" style="color:#7B1F28;">50</span>
+      <span class="swatch-name" style="color:#7B1F28;">#FFF0F1</span>
+    </div>
+    <div class="swatch swatch-tall" style="background:#FFD0D4;">
+      <span class="swatch-hex" style="color:#7B1F28;">100</span>
+      <span class="swatch-name" style="color:#7B1F28;">#FFD0D4</span>
+    </div>
+    <div class="swatch swatch-tall" style="background:#FFADB4;">
+      <span class="swatch-hex" style="color:#7B1F28;">200</span>
+      <span class="swatch-name" style="color:#7B1F28;">#FFADB4</span>
+    </div>
+    <div class="swatch swatch-tall" style="background:#FF7D88;">
+      <span class="swatch-hex" style="color:#7B1F28;">300</span>
+      <span class="swatch-name" style="color:#7B1F28;">#FF7D88</span>
+    </div>
+    <div class="swatch swatch-tall" style="background:#FF5B6A; outline: 2.5px solid #FF5B6A; outline-offset: 2px;">
+      <span class="swatch-hex" style="color:#fff;">400 ★</span>
+      <span class="swatch-name" style="color:#fff;">Your brand</span>
+    </div>
+    <div class="swatch swatch-tall" style="background:#D93849;">
+      <span class="swatch-hex" style="color:#FFD0D4;">600</span>
+      <span class="swatch-name" style="color:#FFD0D4;">#D93849</span>
+    </div>
+    <div class="swatch swatch-tall" style="background:#A81E2D;">
+      <span class="swatch-hex" style="color:#FFD0D4;">800</span>
+      <span class="swatch-name" style="color:#FFD0D4;">#A81E2D</span>
+    </div>
+    <div class="swatch swatch-tall" style="background:#6E0E1B;">
+      <span class="swatch-hex" style="color:#FFD0D4;">900</span>
+      <span class="swatch-name" style="color:#FFD0D4;">#6E0E1B</span>
+    </div>
+  </div>
+
+  <p class="section-label">Accent — Warm Gold</p>
+  <div class="swatch-row">
+    <div class="swatch swatch-sm" style="background:#FFF8EC;"><span class="swatch-hex" style="color:#7A4B00;">50</span><span class="swatch-name" style="color:#7A4B00;">#FFF8EC</span></div>
+    <div class="swatch swatch-sm" style="background:#FDDFA0;"><span class="swatch-hex" style="color:#7A4B00;">100</span><span class="swatch-name" style="color:#7A4B00;">#FDDFA0</span></div>
+    <div class="swatch swatch-sm" style="background:#F9C14E;"><span class="swatch-hex" style="color:#7A4B00;">300</span><span class="swatch-name" style="color:#7A4B00;">#F9C14E</span></div>
+    <div class="swatch swatch-sm" style="background:#E09B00;"><span class="swatch-hex" style="color:#fff;">500</span><span class="swatch-name" style="color:#fff;">#E09B00</span></div>
+    <div class="swatch swatch-sm" style="background:#996900;"><span class="swatch-hex" style="color:#FDDFA0;">700</span><span class="swatch-name" style="color:#FDDFA0;">#996900</span></div>
+    <div class="swatch swatch-sm" style="background:#5C3D00;"><span class="swatch-hex" style="color:#FDDFA0;">900</span><span class="swatch-name" style="color:#FDDFA0;">#5C3D00</span></div>
+  </div>
+
+  <p class="section-label">Supporting — Midnight Navy</p>
+  <div class="swatch-row">
+    <div class="swatch swatch-sm" style="background:#EEF0F6;"><span class="swatch-hex" style="color:#1B2456;">50</span><span class="swatch-name" style="color:#1B2456;">#EEF0F6</span></div>
+    <div class="swatch swatch-sm" style="background:#C2C9E0;"><span class="swatch-hex" style="color:#1B2456;">100</span><span class="swatch-name" style="color:#1B2456;">#C2C9E0</span></div>
+    <div class="swatch swatch-sm" style="background:#8693C3;"><span class="swatch-hex" style="color:#fff;">300</span><span class="swatch-name" style="color:#fff;">#8693C3</span></div>
+    <div class="swatch swatch-sm" style="background:#3B4C8E;"><span class="swatch-hex" style="color:#C2C9E0;">500</span><span class="swatch-name" style="color:#C2C9E0;">#3B4C8E</span></div>
+    <div class="swatch swatch-sm" style="background:#1B2456;"><span class="swatch-hex" style="color:#C2C9E0;">700</span><span class="swatch-name" style="color:#C2C9E0;">#1B2456</span></div>
+    <div class="swatch swatch-sm" style="background:#0D1231;"><span class="swatch-hex" style="color:#C2C9E0;">900</span><span class="swatch-name" style="color:#C2C9E0;">#0D1231</span></div>
+  </div>
+
+  <p class="section-label">Neutral</p>
+  <div class="swatch-row">
+    <div class="swatch swatch-sm" style="background:#F7F7F8;"><span class="swatch-hex" style="color:#444;">50</span><span class="swatch-name" style="color:#444;">#F7F7F8</span></div>
+    <div class="swatch swatch-sm" style="background:#EAEAEC;"><span class="swatch-hex" style="color:#444;">100</span><span class="swatch-name" style="color:#444;">#EAEAEC</span></div>
+    <div class="swatch swatch-sm" style="background:#C5C5CC;"><span class="swatch-hex" style="color:#333;">300</span><span class="swatch-name" style="color:#333;">#C5C5CC</span></div>
+    <div class="swatch swatch-sm" style="background:#8A8A97;"><span class="swatch-hex" style="color:#fff;">500</span><span class="swatch-name" style="color:#fff;">#8A8A97</span></div>
+    <div class="swatch swatch-sm" style="background:#55555F;"><span class="swatch-hex" style="color:#EAEAEC;">700</span><span class="swatch-name" style="color:#EAEAEC;">#55555F</span></div>
+    <div class="swatch swatch-sm" style="background:#1E1E24;"><span class="swatch-hex" style="color:#C5C5CC;">900</span><span class="swatch-name" style="color:#C5C5CC;">#1E1E24</span></div>
+  </div>
+
+  <p class="section-label">Semantic</p>
+  <div class="swatch-row">
+    <div class="swatch swatch-sm" style="background:#22C55E;"><span class="swatch-hex" style="color:#fff;">Success</span><span class="swatch-name" style="color:#fff;">#22C55E</span></div>
+    <div class="swatch swatch-sm" style="background:#F59E0B;"><span class="swatch-hex" style="color:#fff;">Warning</span><span class="swatch-name" style="color:#fff;">#F59E0B</span></div>
+    <div class="swatch swatch-sm" style="background:#EF4444;"><span class="swatch-hex" style="color:#fff;">Error</span><span class="swatch-name" style="color:#fff;">#EF4444</span></div>
+    <div class="swatch swatch-sm" style="background:#3B82F6;"><span class="swatch-hex" style="color:#fff;">Info</span><span class="swatch-name" style="color:#fff;">#3B82F6</span></div>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Usage guide</h2>
+  <div class="usage-grid">
+    <div class="usage-card">
+      <div class="usage-card-header">
+        <div class="color-dot" style="background:#FF5B6A;"></div>
+        <span class="usage-card-title">Coral Rose</span>
+      </div>
+      <p class="usage-card-desc">CTAs, primary buttons, active nav, event highlights, booking actions</p>
+    </div>
+    <div class="usage-card">
+      <div class="usage-card-header">
+        <div class="color-dot" style="background:#E09B00;"></div>
+        <span class="usage-card-title">Warm Gold</span>
+      </div>
+      <p class="usage-card-desc">Featured events, premium badges, VIP labels, countdown timers</p>
+    </div>
+    <div class="usage-card">
+      <div class="usage-card-header">
+        <div class="color-dot" style="background:#1B2456;"></div>
+        <span class="usage-card-title">Midnight Navy</span>
+      </div>
+      <p class="usage-card-desc">Page headers, footers, sidebar nav, body text, data tables</p>
+    </div>
+    <div class="usage-card">
+      <div class="usage-card-header">
+        <div class="color-dot" style="background:#8A8A97;"></div>
+        <span class="usage-card-title">Neutral</span>
+      </div>
+      <p class="usage-card-desc">Backgrounds, dividers, disabled states, secondary text</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Live preview</h2>
+  <div class="demo-section">
+    <div style="margin-bottom: 14px;">
+      <span class="demo-badge" style="background:#FF5B6A; color:#fff;">Confirmed</span>
+      <span class="demo-badge" style="background:#FFF0F1; color:#A81E2D;">Cancelled</span>
+      <span class="demo-badge" style="background:#F9C14E; color:#5C3D00;">Featured</span>
+      <span class="demo-badge" style="background:#EEF0F6; color:#1B2456;">Corporate</span>
+      <span class="demo-badge" style="background:#22C55E; color:#fff;">Live</span>
+    </div>
+    <div style="margin-bottom: 14px;">
+      <span class="demo-btn" style="background:#FF5B6A; color:#fff; border-radius:8px;">Book now</span>
+      <span class="demo-btn" style="background:transparent; color:#FF5B6A; border: 1.5px solid #FF5B6A; border-radius:8px;">View details</span>
+      <span class="demo-btn" style="background:#1B2456; color:#fff; border-radius:8px;">Dashboard</span>
+    </div>
+    <div class="demo-card-mini">
+      <div class="demo-avatar" style="background:#FFF0F1; color:#A81E2D;">AW</div>
+      <div>
+        <p style="font-size:13px; font-weight:500; color:var(--color-text-primary); margin:0;">Annual Gala 2026</p>
+        <p style="font-size:12px; color:var(--color-text-secondary); margin:0;">Jun 14 · Grand Ballroom · 240 guests</p>
+      </div>
+      <span class="demo-badge" style="background:#F9C14E; color:#5C3D00; margin-left:auto;">VIP</span>
+    </div>
+  </div>
+
+</div>

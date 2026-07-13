@@ -1,0 +1,241 @@
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading:
+    "Bricolage Grotesque", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+  /* Neutral 50 #F7F7F8 */
+  --background: 240 5% 97%;
+  /* Midnight Navy 700 #1B2456 */
+  --foreground: 231 52% 22%;
+  /* White */
+  --card: 0 0% 100%;
+  --card-foreground: 231 52% 22%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 231 52% 22%;
+  /* Coral Rose 400 #FF5B6A */
+  --primary: 355 100% 68%;
+  --primary-foreground: 0 0% 100%;
+  /* Neutral 100 #EAEAEC */
+  --secondary: 240 5% 92%;
+  --secondary-foreground: 231 52% 22%;
+  /* Neutral 100 #EAEAEC */
+  --muted: 240 5% 92%;
+  /* Neutral 500 #8A8A97 */
+  --muted-foreground: 240 5% 56%;
+  /* Warm Gold 500 #E09B00 */
+  --accent: 42 100% 44%;
+  --accent-foreground: 0 0% 100%;
+  /* Semantic Error #EF4444 */
+  --destructive: 0 84% 60%;
+  /* Neutral 100 #EAEAEC */
+  --border: 240 5% 92%;
+  /* Neutral 200 #C5C5CC */
+  --input: 240 5% 78%;
+  --ring: 355 100% 68%;
+  /* Chart: Coral Rose, Warm Gold, Navy, Success, Info */
+  --chart-1: 355 100% 68%;
+  --chart-2: 42 100% 44%;
+  --chart-3: 231 52% 22%;
+  --chart-4: 142 71% 45%;
+  --chart-5: 217 91% 60%;
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 231 52% 22%;
+  --sidebar-primary: 355 100% 68%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  /* Neutral 50 #F7F7F8 */
+  --sidebar-accent: 240 5% 97%;
+  --sidebar-accent-foreground: 231 52% 22%;
+  --sidebar-border: 240 5% 92%;
+  --sidebar-ring: 355 100% 68%;
+}
+
+.dark {
+  /* Midnight Navy 900 #0D1231 */
+  --background: 234 57% 12%;
+  /* Neutral 50 #F7F7F8 */
+  --foreground: 240 5% 97%;
+  /* Midnight Navy 700 #1B2456 */
+  --card: 231 52% 22%;
+  --card-foreground: 240 5% 97%;
+  --popover: 231 52% 22%;
+  --popover-foreground: 240 5% 97%;
+  /* Coral Rose 400 #FF5B6A */
+  --primary: 355 100% 68%;
+  --primary-foreground: 0 0% 100%;
+  /* Midnight Navy 500 #3B4C8E */
+  --secondary: 231 40% 39%;
+  --secondary-foreground: 240 5% 97%;
+  --muted: 231 40% 39%;
+  /* Neutral 300 #C5C5CC */
+  --muted-foreground: 240 5% 78%;
+  /* Warm Gold 300 #F9C14E */
+  --accent: 42 93% 64%;
+  --accent-foreground: 231 52% 22%;
+  /* Semantic Error dark */
+  --destructive: 0 62% 40%;
+  /* Midnight Navy 500 #3B4C8E */
+  --border: 231 40% 39%;
+  --input: 231 40% 39%;
+  --ring: 355 100% 68%;
+  --chart-1: 355 100% 68%;
+  --chart-2: 42 93% 64%;
+  --chart-3: 231 40% 60%;
+  --chart-4: 142 71% 55%;
+  --chart-5: 217 91% 70%;
+  /* Midnight Navy 900 #0D1231 */
+  --sidebar: 234 57% 12%;
+  /* Navy 100 #C2C9E0 */
+  --sidebar-foreground: 231 35% 82%;
+  --sidebar-primary: 355 100% 68%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  /* Midnight Navy 700 #1B2456 */
+  --sidebar-accent: 231 52% 22%;
+  --sidebar-accent-foreground: 240 5% 97%;
+  --sidebar-border: 231 40% 30%;
+  --sidebar-ring: 355 100% 68%;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-heading);
+  }
+
+  .tiptap-editor {
+    outline: none;
+  }
+
+  .tiptap-editor > :first-child {
+    margin-top: 0;
+  }
+
+  .tiptap-editor > :last-child {
+    margin-bottom: 0;
+  }
+
+  .tiptap-editor p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    float: left;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .tiptap-editor h2,
+  .rich-text-content h2 {
+    @apply mt-5 mb-2 text-xl font-semibold text-foreground;
+  }
+
+  .tiptap-editor h3,
+  .rich-text-content h3 {
+    @apply mt-4 mb-2 text-lg font-semibold text-foreground;
+  }
+
+  .tiptap-editor p,
+  .rich-text-content p {
+    @apply my-3 leading-7 text-foreground;
+  }
+
+  .tiptap-editor ul,
+  .rich-text-content ul {
+    @apply my-3 list-disc pl-6;
+  }
+
+  .tiptap-editor ol,
+  .rich-text-content ol {
+    @apply my-3 list-decimal pl-6;
+  }
+
+  .tiptap-editor li,
+  .rich-text-content li {
+    @apply my-1;
+  }
+
+  .tiptap-editor blockquote,
+  .rich-text-content blockquote {
+    @apply my-4 border-l-4 border-primary/35 pl-4 italic text-muted-foreground;
+  }
+
+  .tiptap-editor pre,
+  .rich-text-content pre {
+    @apply my-4 overflow-x-auto rounded-lg bg-slate-950 px-4 py-3 text-sm text-slate-100;
+  }
+
+  .tiptap-editor code,
+  .rich-text-content code {
+    @apply rounded bg-muted px-1.5 py-0.5 text-[0.9em];
+  }
+
+  .tiptap-editor pre code,
+  .rich-text-content pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+
+  .tiptap-editor mark,
+  .rich-text-content mark {
+    @apply rounded bg-amber-200/80 px-1 text-foreground;
+  }
+}
