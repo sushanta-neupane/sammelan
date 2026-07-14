@@ -29,6 +29,7 @@ import {
 } from "./auth.model";
 import { oauthManager } from "./strategies/strategy.manager";
 
+const BCRYPT_COST = env.isDevelopment ? 4 : 10;
 const OTP_EXPIRY_MINUTES = 10;
 
 const getErrorMessage = (error: unknown) =>
@@ -92,9 +93,9 @@ export const registerUserService = async (data: {
 			);
 		}
 
-		const hashedPassword = await bcrypt.hash(data.password, 10);
+		const hashedPassword = await bcrypt.hash(data.password, BCRYPT_COST);
 		const otpCode = generateEmailOtp();
-		const otpHash = await bcrypt.hash(otpCode, 10);
+		const otpHash = await bcrypt.hash(otpCode, BCRYPT_COST);
 		const otpExpiresAt = getOtpExpiryDate();
 
 		const user = await insertUser({
@@ -202,7 +203,7 @@ export const resendOtpService = async (email: string) => {
 		}
 
 		const otpCode = generateEmailOtp();
-		const otpHash = await bcrypt.hash(otpCode, 10);
+		const otpHash = await bcrypt.hash(otpCode, BCRYPT_COST);
 		const otpExpiresAt = getOtpExpiryDate();
 		await setEmailOtp(user.id, otpHash, otpExpiresAt);
 
@@ -540,7 +541,7 @@ export const changePasswordService = async (
 			}
 		}
 
-		const hashedPassword = await bcrypt.hash(data.newPassword, 10);
+		const hashedPassword = await bcrypt.hash(data.newPassword, BCRYPT_COST);
 		await updateUser(user.id, { password: hashedPassword });
 
 		return ServiceResponse().success(
@@ -630,7 +631,7 @@ export const resetPasswordService = async (
 			);
 		}
 
-		const hashedPassword = await bcrypt.hash(newPassword, 10);
+		const hashedPassword = await bcrypt.hash(newPassword, BCRYPT_COST);
 		await updateUser(user.id, { password: hashedPassword });
 
 		return ServiceResponse().success(
